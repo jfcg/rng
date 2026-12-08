@@ -8,6 +8,8 @@ name: QA
 on:
   push:
     branches: [ main, dev ]
+  pull_request:
+    branches: [ main, dev ]
 permissions:
   contents: read
 env:
@@ -33,10 +35,7 @@ jobs:
 
   Benchmarks:
     needs: Tests
-    strategy:
-      matrix:
-        os: [ ubuntu-latest, macos-latest ]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
     - name: Checkout Repo
       uses: actions/checkout@v4
