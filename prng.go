@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	// xor masks: equal amount of 1s & 0s with periods: 2, 4, 8, 16, 32, 64
+	// xor masks: equal amount of 1s & 0s
 	xm1 = 0x5555555555555555
 	xm2 = 0x3333333333333333
 	xm3 = 0x3535353535353535
@@ -24,8 +24,9 @@ const (
 	xm5 = 0x3333555533335555
 	xm6 = 0x3333333355555555
 
-	// rotation amount
-	rta = 21 // 64 / 3
+	// rotations
+	rt1 = 31 // 64 / 2
+	rt2 = 15 // 64 / 4
 )
 
 // mix is a permutation (bijection) on state (a,b,c) made of:
@@ -35,8 +36,8 @@ const (
 func mix(a, b, c, u, v uint64) (x, y, z uint64) { // inlined
 	b ^= u
 	c ^= v
-	b = b>>rta ^ b<<(64-rta)
-	c = c<<rta ^ c>>(64-rta) // affine map
+	b = b>>rt1 ^ b<<(64-rt1)
+	c = c<<rt2 ^ c>>(64-rt2) // affine map
 
 	return b ^ c&^a, c ^ a&^b, a ^ b&^c // chi & rotation
 }

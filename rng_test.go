@@ -28,6 +28,20 @@ func TestGet(t *testing.T) {
 	}
 }
 
+func TestCycles(t *testing.T) {
+	// A 2-cycle for v1.2.1's permutation was found by ChatGPT on 8 Dec 2026
+	p0 := Prng{0x4ae12b86b3eec7a6, 0x5cff6426744ce455, 0x367f7336ffdcecfd}
+	p := p0
+	p.Get()
+	if p == p0 {
+		t.Fatal("there should be no fixed points")
+	}
+	p.Get()
+	if p == p0 {
+		t.Fatal("there should be no 2-cycles but this has order 2:", p0)
+	}
+}
+
 const (
 	SampleN  = 256
 	HalfN    = SampleN / 2
